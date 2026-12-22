@@ -76,6 +76,7 @@
     $('section-title').textContent=t.sections[i][0];
     $('section-summary').textContent=t.sections[i][1];
     $('section-placeholder').textContent=t.placeholder;
+    if(window.renderApsidalGallery){$('placeholder-box').hidden=[0,1,5].includes(i);window.renderApsidalGallery(i,lang);}
     $('return-link').textContent='← '+t.back;
     $('science').hidden=i!==1;
     $('science-heading').textContent=t.science;$('science-description').textContent=t.scienceText;
@@ -174,7 +175,7 @@
   });
   system.addEventListener('pointermove',e=>{
     if(!pointers.has(e.pointerId)){
-      if(e.pointerType==='mouse'&&pointers.size===0)setActive(hit(e.clientX,e.clientY));
+      if(e.pointerType==='mouse'&&pointers.size===0){setActive(hit(e.clientX,e.clientY));starLabel(e);}
       return;
     }
     const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -189,16 +190,18 @@
     }
     if(gesture){setActive(-1);system.classList.add('dragging');}
   });
+  function starLabel(e){const r=system.getBoundingClientRect();const label=document.getElementById("star-label");if(label)label.hidden=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)>14;}
   function release(e){
     if(!pointers.has(e.pointerId))return;
     const valid=e.type==='pointerup'&&!gesture&&pointers.size===1&&startPoint&&startPoint.hit>=0&&Math.hypot(e.clientX-startPoint.x,e.clientY-startPoint.y)<7;
     if(valid)location.hash=slugs[startPoint.hit];
+    else if(e.type==='pointerup'&&!gesture&&e.pointerType!=='mouse')starLabel(e);
     pointers.delete(e.pointerId);
     if(pointers.size===0){system.classList.remove('dragging');gesture=false;startPoint=null;priorPinch=0;previousMid=null;setActive(-1);}
     else if(pointers.size>=2){const p=pinchValue();priorPinch=p.distance;previousMid=p.mid;}
   }
   system.addEventListener('pointerup',release);system.addEventListener('pointercancel',release);system.addEventListener('lostpointercapture',release);
-  system.addEventListener('pointerleave',()=>{if(!pointers.size)setActive(-1);});
+  system.addEventListener('pointerleave',()=>{if(!pointers.size){setActive(-1);const s=document.getElementById('star-label');if(s)s.hidden=true;}});
   system.addEventListener('wheel',e=>{e.preventDefault();clampZoom(zoom*Math.exp(-e.deltaY*.001));setActive(-1);},{passive:false});
   // Mouse/touch handled by nearest-point hit testing; keyboard activation uses the native link.
   links.forEach((a,i)=>{

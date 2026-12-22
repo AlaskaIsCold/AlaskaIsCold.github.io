@@ -8,13 +8,14 @@
   <title>Apsidal</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="orbit.js"></script>
+  <script defer src="gallery.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <main id="home" class="home">
     <div class="landing">
       <div id="system" class="system" aria-label="Interactive TRAPPIST-1 system" aria-describedby="system-help">
-        <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+        <span id="star-label" hidden>2MASS J23062928−0502285</span><canvas id="orbit-canvas" aria-hidden="true"></canvas>
         <nav id="planets" class="planets" aria-label="Explore the seven sections"></nav>
         <p class="sr-only" id="system-help">Drag to change the viewing angle. Scroll or pinch to zoom. Each planet opens a section. Use Tab to select a planet or a playback control.</p>
       </div>
@@ -43,7 +44,8 @@
       <p class="planet-id" id="planet-id"></p>
       <h1 id="section-title" tabindex="-1"></h1>
       <p id="section-summary"></p>
-      <div class="placeholder">
+      <div id="gallery-content"></div>
+      <div class="placeholder" id="placeholder-box">
         <p id="section-placeholder"></p>
       </div>
       <details id="science" hidden>
@@ -59,5 +61,6 @@
     <nav id="section-nav" class="section-nav" aria-label="Sections"></nav>
   </main>
   <noscript><p class="no-script">Apsidal's orbital navigation requires JavaScript.</p></noscript>
+<dialog id="photo-viewer"><div class="viewer-controls"><button></button><button></button><output></output><button></button></div><img alt=""></dialog>
 </body>
 </html>
