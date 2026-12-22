@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Apsidal — Exploration, Observation, Discovery. An independent personal project archive.">
+  <title>Apsidal</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="orbit.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="home" class="home">
+    <div class="landing">
+      <div id="system" class="system" aria-label="Interactive TRAPPIST-1 system" aria-describedby="system-help">
+        <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+        <nav id="planets" class="planets" aria-label="Explore the seven sections"></nav>
+        <p class="sr-only" id="system-help">Drag to change the viewing angle. Scroll or pinch to zoom. Each planet opens a section. Use Tab to select a planet or a playback control.</p>
+      </div>
+      <div class="playback" aria-label="Orbital playback">
+        <button id="slower" type="button" aria-label="Slow down" title="Slow down"><span aria-hidden="true">«</span></button>
+        <button id="pause" type="button" aria-label="Pause" title="Pause"><span aria-hidden="true">Ⅱ</span></button>
+        <button id="faster" type="button" aria-label="Speed up" title="Speed up"><span aria-hidden="true">»</span></button>
+        <output id="speed-notice" aria-live="polite" class="speed-notice"></output>
+      </div>
+      <header class="wordmark">
+        <h1>APSIDAL</h1>
+        <p id="tagline">Exploration · Observation · Discovery</p>
+      </header>
+    </div>
+  </main>
+  <main id="section" class="section" hidden>
+    <header class="section-header">
+      <a class="home-link" href="#" aria-label="Return to Apsidal">APSIDAL</a>
+      <nav class="language" aria-label="Language">
+        <button data-lang="en" lang="en">EN</button>
+        <button data-lang="de" lang="de">DE</button>
+        <button data-lang="ja" lang="ja">日本語</button>
+      </nav>
+    </header>
+    <article class="article">
+      <p class="planet-id" id="planet-id"></p>
+      <h1 id="section-title" tabindex="-1"></h1>
+      <p id="section-summary"></p>
+      <div class="placeholder">
+        <p id="section-placeholder"></p>
+      </div>
+      <details id="science" hidden>
+        <summary id="science-heading"></summary>
+        <p id="science-description"></p>
+        <ul class="source-links">
+          <li><a href="https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1" target="_blank" rel="noopener noreferrer">NASA Exoplanet Archive — TRAPPIST-1</a></li>
+          <li><a href="https://ntrs.nasa.gov/api/citations/20210000129/downloads/Agol_2021_Planet._Sci._J._2_1_Refining.Trappist1.pdf" target="_blank" rel="noopener noreferrer">Agol et al. (2021), The Planetary Science Journal 2, 1</a></li>
+        </ul>
+      </details>
+      <a class="return" href="#" id="return-link"></a>
+    </article>
+    <nav id="section-nav" class="section-nav" aria-label="Sections"></nav>
+  </main>
+  <noscript><p class="no-script">Apsidal's orbital navigation requires JavaScript.</p></noscript>
+</body>
+</html>
