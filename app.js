@@ -9,7 +9,7 @@
       ['Astronomy','Observational astronomy, spectroscopy and astrophotography.'],
       ['Mission Design','Spacecraft concepts, trajectories and propulsion.'],
       ['Radio & Electronics','Amateur radio, electronics and communications.'],
-      ['Atmospheric Exploration','High-altitude balloons, aerial imaging and instruments.'],
+      ['Atmospheric Exploration','Weather monitoring, high-altitude balloons, aerial imaging and instruments.'],
       ['Photography','Photographic work and exploration.'],
       ['Project Archive','Software, experiments and project documentation.']]},
     de:{tagline:'Erkundung · Beobachtung · Entdeckung',back:'Zurück zum Planetensystem',placeholder:'Dieser Bereich befindet sich im Aufbau.',science:'Über das Bahnmodell',scienceText:'Die Bahnen basieren auf der TRAPPIST-1-Lösung von Agol et al. (2021) mit veröffentlichten großen Halbachsen, Umlaufzeiten, Exzentrizitätskomponenten, Referenztransitzeiten, Bahnneigungen und Radien. Dargestellt werden unabhängige Keplerellipsen mit einem angenommenen gemeinsamen aufsteigenden Knoten. Die Anfangspositionen sind Näherungen für das aktuelle Datum; gegenseitige Gravitationsstörungen, Lichtlaufzeit und exakte BJDₜᴅʙ-Korrekturen fehlen. Stern und Planeten sind zur besseren Sichtbarkeit vergrößert. Das Modell ist keine Präzisionsephemeride.',play:'Abspielen',pause:'Pause',slower:'Langsamer',faster:'Schneller',paused:'Pausiert',sections:[
@@ -17,7 +17,7 @@
       ['Astronomie','Beobachtende Astronomie, Spektroskopie und Astrofotografie.'],
       ['Missionsentwurf','Raumfahrzeugkonzepte, Flugbahnen und Antriebe.'],
       ['Funk & Elektronik','Amateurfunk, Elektronik und Kommunikation.'],
-      ['Atmosphärenforschung','Höhenballons, Luftaufnahmen und Instrumente.'],
+      ['Atmosphärenforschung','Wetterbeobachtung, Höhenballons, Luftaufnahmen und Instrumente.'],
       ['Fotografie','Fotografische Arbeiten und Erkundungen.'],
       ['Projektarchiv','Software, Experimente und Projektdokumentation.']]},
     ja:{tagline:'探究 · 観測 · 発見',back:'惑星系に戻る',placeholder:'このセクションは準備中です。',science:'軌道モデルについて',scienceText:'軌道には Agol ほか（2021）の TRAPPIST-1 の解析結果を用い、公開された軌道長半径、公転周期、離心率成分、基準トランジット時刻、軌道傾斜角、半径を採用しています。各惑星を独立したケプラー楕円軌道として扱い、昇交点は共通と仮定しています。初期位置は現在の日付に対する近似値で、惑星間の重力摂動、光の伝播時間、および厳密な BJDₜᴅʙ 補正は考慮していません。恒星と惑星は視認性のため拡大しています。精密な天体暦ではありません。',play:'再生',pause:'一時停止',slower:'減速',faster:'加速',paused:'停止中',sections:[
@@ -25,7 +25,7 @@
       ['天文学','観測天文学、分光学、天体写真。'],
       ['ミッション設計','宇宙機の構想、軌道、推進方式。'],
       ['無線・電子工作','アマチュア無線、電子工作、通信。'],
-      ['大気探査','高高度気球、空撮、観測機器。'],
+      ['大気探査','気象観測、高高度気球、空撮、観測機器。'],
       ['写真','写真作品と探究の記録。'],
       ['プロジェクトアーカイブ','ソフトウェア、実験、プロジェクト資料。']]}
   };
@@ -76,7 +76,7 @@
     $('section-title').textContent=t.sections[i][0];
     $('section-summary').textContent=t.sections[i][1];
     $('section-placeholder').textContent=t.placeholder;
-    if(window.renderApsidalGallery){$('placeholder-box').hidden=[0,1,5].includes(i);window.renderApsidalGallery(i,lang);}
+    if(window.renderApsidalGallery){$('placeholder-box').hidden=[0,1,4,5].includes(i);window.renderApsidalGallery(i,lang);}
     $('return-link').textContent='← '+t.back;
     $('science').hidden=i!==1;
     $('science-heading').textContent=t.science;$('science-description').textContent=t.scienceText;

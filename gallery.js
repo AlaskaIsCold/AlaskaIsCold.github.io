@@ -8,4 +8,5 @@ function open(files,n,title,trigger){const d=document.getElementById('photo-view
 if(i===0){const img=el('img','');img.className='portrait';img.src=g.astro[0];img.alt=lang==='ja'?'星空の下の自画像':lang==='de'?'Selbstporträt unter dem Sternenhimmel':'Self-portrait beneath the stars';el('p',t[7]);el('h2',t[3]);group(t[4],g.hats);group(t[5],g.scarves);group(t[6],g.blankets);}
 if(i===5){group(t[0],g.land);group(t[1],g.astro);el('h2',t[2]);el('p',t[8]);}
 if(i===1){group(t[1],g.astro);}
+if(i===4 && window.renderWeatherProject){window.renderWeatherProject(root,lang);}
 };
