@@ -9,4 +9,5 @@ if(i===0){const img=el('img','');img.className='portrait';img.src=g.astro[0];img
 if(i===5){group(t[0],g.land);group(t[1],g.astro);el('h2',t[2]);el('p',t[8]);}
 if(i===1){group(t[1],g.astro);}
 if(i===4 && window.renderWeatherProject){window.renderWeatherProject(root,lang);}
+if(i===4 && window.renderSSTVProject){window.renderSSTVProject(root,lang);}
 };
