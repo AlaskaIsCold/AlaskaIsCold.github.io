@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Death Valley Weather &amp; Roads | Apsidal</title>
+<link rel="stylesheet" href="screen.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="screen">
+<header class="masthead">
+  <div><div class="eyebrow"><a class="back" href="../#atmospheric-exploration">APSIDAL · ATMOSPHERIC EXPLORATION</a></div><h1>Death Valley <span>Weather &amp; Roads</span></h1></div>
+  <div class="header-right"><strong id="demo" hidden>OFFLINE DEMO · NOT LIVE</strong><time id="clock"></time><button id="rotate" aria-pressed="false">Auto-rotate: off</button><button id="refresh">Refresh</button><button id="full" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">⛶</button></div>
+</header>
+<div id="connection" class="notice" hidden>Snapshot unavailable · data may be delayed</div>
+<p id="snapshot-status" role="status" class="snapshot-status">Awaiting first scheduled update.</p>
+<div class="columns">
+  <section class="panel wx-panel" aria-label="Local and area forecasts and warnings">
+    <div class="panel-heading"><div class="eyebrow">NOAA / NWS WEATHER</div><h2>Stovepipe Wells</h2></div>
+    <div class="tabs" aria-label="Weather pages">
+      <button id="forecast-tab" type="button" aria-pressed="true">Local forecast</button>
+      <button id="area-tab" type="button" aria-pressed="false">Area forecast</button>
+      <button id="warnings-tab" type="button" aria-pressed="false">Warnings</button>
+    <button id="stations-tab" type="button" aria-pressed="false">Stations</button>
+    </div>
+    <div class="weather-slide" id="forecast-view">
+      <div class="eyebrow slide-label">STOVEPIPE WELLS · POINT FORECAST</div>
+      <div id="forecast"></div>
+      <div id="fc-status" class="muted"></div>
+      <a href="https://forecast.weather.gov/MapClick.php?lat=36.606&amp;lon=-117.147">Official local forecast ↗</a>
+    </div>
+    <div class="weather-slide" id="area-view" hidden>
+      <div class="eyebrow slide-label">DEATH VALLEY NATIONAL PARK · ZONE FORECAST</div>
+      <div id="area-forecast"></div>
+      <div id="area-status" class="muted"></div>
+      <a href="https://forecast.weather.gov/MapClick.php?TextType=1&amp;zoneid=CAZ522">Official park-wide forecast ↗</a>
+    </div>
+    <div class="weather-slide" id="warnings-view" hidden>
+      <div id="warnings"></div>
+      <div id="alert-status" class="muted"></div>
+      <a href="https://www.weather.gov/vef/">Official NWS alerts ↗</a>
+    </div>
+    <div class="weather-slide" id="stations-view" hidden><div class="eyebrow">REGIONAL OBSERVATIONS · MPH / % / °F</div><div id="station-table"></div><p id="station-status" class="muted"></p></div>
+    <div class="observations" id="local-panel">
+      <div class="eyebrow">LATEST STOVEPIPE WELLS READINGS</div>
+      <div id="local" class="readings"></div>
+      <p id="wx-status" class="muted"></p>
+    </div>
+  </section>
+  <section class="panel roads-panel" aria-label="Fixed park road map">
+    <div class="panel-heading"><div class="eyebrow">PARK ROADS</div><h2>Death Valley road status</h2></div>
+    <div class="map-frame">
+      <svg id="map" viewBox="0 0 1056 1432" role="img" aria-label="Death Valley map with official NPS road closures">
+        <image href="assets/nps-map.webp" width="1056" height="1432" preserveAspectRatio="none"></image>
+        <g id="road-layer"></g><g id="town-layer"></g>
+      </svg>
+    </div>
+    <div class="legend"><span><b class="red"></b>Closed</span><span><b class="gold"></b>Admin only</span><span><b style="background:#419c55"></b>Open · unmarked unknown</span></div>
+    <div class="road-detail">
+      <p class="muted">NPS brochure basemap (historical labels); live colors indicate current NPS status.</p><p id="road-status" class="muted"></p>
+      <p id="road-list"></p>
+      <a href="https://www.nps.gov/deva/planyourvisit/conditions.htm">Official NPS road conditions ↗</a>
+    </div>
+  </section>
+  <section class="panel radar-panel" aria-label="NOAA National Weather Service radar">
+    <div class="panel-heading"><div class="eyebrow">NOAA SATELLITE / RADAR</div><h2 id="imagery-title">Pacific Southwest radar</h2></div>
+    <div class="tabs imagery-tabs"><button id="radar-tab" aria-pressed="true">Radar</button><button id="satellite-tab" aria-pressed="false">Satellite</button></div>
+    <div class="radar-frame">
+      <img id="radar-image" width="600" height="571" hidden alt="NOAA NWS Pacific Southwest regional animated radar mosaic. Each frame displays its own UTC scan time.">
+      <p id="radar-empty">Waiting for the NOAA radar loop…</p>
+    </div>
+    <div class="radar-detail">
+      <p id="radar-status" class="muted"></p>
+      <p>Official NOAA imagery · frame times on images are UTC.</p>
+      <a id="imagery-link" href="https://radar.weather.gov/ridge/standard/PACSOUTHWEST_loop.gif">Open the NWS radar loop ↗</a>
+    </div>
+  </section>
+</div>
+<footer><span>Independent project · not an official forecast or travel advisory. Check NWS and NPS before travel.</span><span>Local times Pacific · Imagery frame times UTC · Scheduled refresh approximately every 15 minutes</span></footer>
+</main>
+</body></html>
